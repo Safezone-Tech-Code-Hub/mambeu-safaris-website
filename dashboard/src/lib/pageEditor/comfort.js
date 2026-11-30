@@ -1,5 +1,5 @@
 /** Comfort page editor. Paths match src/content/comfortDefaults.js. */
-import { image, LINK_HINT, long, text } from './fields.js';
+import { LINK_HINT, banner, image, long, text } from './fields.js';
 
 export default [
   {
@@ -9,7 +9,7 @@ export default [
       text('head.titleLine1', 'Title line 1'),
       text('head.titleLine2', 'Title line 2 (accent colour, optional)'),
       long('head.text', 'Intro'),
-      image('head.photo', 'Header photo (optional)'),
+      banner('head.photo', 'Header photo (optional)'),
       text('head.photoAlt', 'Header photo description'),
     ],
   },

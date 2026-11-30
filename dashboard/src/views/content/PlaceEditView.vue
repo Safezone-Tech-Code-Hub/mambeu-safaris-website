@@ -20,7 +20,7 @@
       </div>
       <div class="col-span-2">
         <label>Photo</label>
-        <MediaFilePicker v-model="payload.photo" />
+        <MediaFilePicker v-model="payload.photo" :min-width="1600" />
       </div>
       <div class="col-span-2"><label>Description</label><Textarea v-model="payload.text" rows="4" class="w-full" autoResize /></div>
       <div class="col-span-2"><label>Facts (one per line)</label><Textarea v-model="factsText" rows="4" class="w-full" autoResize /></div>

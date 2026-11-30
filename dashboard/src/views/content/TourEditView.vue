@@ -24,7 +24,7 @@
           <div class="col-span-2"><label>Full description</label><Textarea v-model="payload.fullDescription" rows="5" class="w-full" autoResize /></div>
           <div class="col-span-2">
             <label>Hero image</label>
-            <MediaFilePicker v-model="tour.image" />
+            <MediaFilePicker v-model="tour.image" :min-width="1600" />
           </div>
           <div><label>Featured on home</label><ToggleSwitch v-model="tour.featured" /></div>
           <div class="col-span-2">

@@ -1,5 +1,5 @@
 /** Destinations hub editor. Paths match src/content/destinationsDefaults.js. */
-import { image, LINK_HINT, lines, list, long, text } from './fields.js';
+import { LINK_HINT, banner, image, lines, list, long, text } from './fields.js';
 
 const PARKS_NOTE =
   'These cards are the hub’s own copy. Each park’s own page (/destinations/<slug>/) is edited in Library → Places.';
@@ -51,7 +51,7 @@ export default [
       text('header.titleLine1', 'Title line 1'),
       text('header.titleLine2', 'Title line 2 (lighter)'),
       long('header.text', 'Intro'),
-      image('header.image', 'Background photo'),
+      banner('header.image', 'Background photo'),
     ],
   },
   section('northern', 'Northern circuit', `Linked from the menu as “Northern circuit”. ${PARKS_NOTE}`),

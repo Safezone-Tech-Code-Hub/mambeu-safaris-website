@@ -6,6 +6,7 @@
     <MediaFilePicker
       v-if="kind === 'image'"
       :hint="field.hint"
+      :minWidth="field.minWidth || 0"
       :modelValue="model ?? ''"
       @update:modelValue="(v) => (model = v)"
     />

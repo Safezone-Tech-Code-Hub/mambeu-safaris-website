@@ -1,5 +1,5 @@
 /** Homepage editor. Paths match src/content/homeDefaults.js. */
-import { image, lines, LINK_HINT, list, long, text } from './fields.js';
+import { LINK_HINT, banner, image, lines, list, long, text } from './fields.js';
 
 export default [
   {
@@ -15,7 +15,7 @@ export default [
       list(
         'hero.slides',
         'Slideshow photos',
-        [image('image', 'Photo'), text('alt', 'Photo description (for accessibility)')],
+        [banner('image', 'Photo'), text('alt', 'Photo description (for accessibility)')],
         { itemLabel: 'slide', itemTitleKey: 'alt' },
       ),
     ],

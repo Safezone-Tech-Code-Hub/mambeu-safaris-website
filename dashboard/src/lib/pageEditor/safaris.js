@@ -1,5 +1,5 @@
 /** Safari collection editor. Paths match src/content/safarisDefaults.js. */
-import { image, LINK_HINT, long, text } from './fields.js';
+import { LINK_HINT, banner, image, long, text } from './fields.js';
 
 export default [
   {
@@ -9,7 +9,7 @@ export default [
       text('head.titleLine1', 'Title line 1'),
       text('head.titleLine2', 'Title line 2 (lighter)'),
       long('head.text', 'Intro', { hint: '{count} is replaced with the number of published journeys.' }),
-      image('head.photo', 'Header photo'),
+      banner('head.photo', 'Header photo'),
     ],
   },
   {

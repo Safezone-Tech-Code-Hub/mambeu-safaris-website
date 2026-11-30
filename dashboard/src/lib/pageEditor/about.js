@@ -1,5 +1,5 @@
 /** About / Our story editor. Paths match src/content/aboutDefaults.js. */
-import { image, lines, list, long, text } from './fields.js';
+import { banner, image, lines, list, long, text } from './fields.js';
 
 export default [
   {
@@ -10,7 +10,7 @@ export default [
       text('head.titleLine1', 'Title line 1'),
       text('head.titleLine2', 'Title line 2 (lighter)'),
       long('head.text', 'Intro'),
-      image('head.image', 'Background photo'),
+      banner('head.image', 'Background photo'),
     ],
   },
   {

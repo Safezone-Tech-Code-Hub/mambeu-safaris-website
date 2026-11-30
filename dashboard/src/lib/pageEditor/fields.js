@@ -22,6 +22,14 @@ export const lines = (path, label, extra) =>
   make('lines', path, label, { hint: 'One per line.', ...extra });
 export const image = (path, label, extra) => make('image', path, label, extra);
 
+/** A photo that fills the full screen width (hero slides, page banners). Warns when it is too small. */
+export const banner = (path, label, extra) =>
+  make('image', path, label, {
+    minWidth: 1600,
+    hint: 'Fills the full screen width: use a landscape photo, ideally 1920 px wide or more.',
+    ...extra,
+  });
+
 /**
  * Repeatable group. `itemFields` use paths relative to one item.
  * extra.itemLabel names one entry ("slide"); extra.itemTitleKey picks the field shown in the header.

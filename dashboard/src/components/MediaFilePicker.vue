@@ -22,8 +22,11 @@
     <p v-if="hint" class="hint">{{ hint }}</p>
 
     <div v-if="!multiple && previewUrl" class="media-preview-wrap">
-      <img :src="previewUrl" alt="" class="media-preview" loading="lazy" />
+      <img :src="previewUrl" alt="" class="media-preview" loading="lazy" @load="onPreviewLoad" />
     </div>
+    <Message v-if="sizeWarning" severity="warn" :closable="false" class="media-size-warning">
+      {{ sizeWarning }}
+    </Message>
 
     <ul v-if="multiple && selectedList.length" class="media-chip-list">
       <li v-for="(item, index) in selectedList" :key="item + index" class="media-chip">
@@ -73,7 +76,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import InputText from 'primevue/inputtext';
 import Button from 'primevue/button';
 import Dialog from 'primevue/dialog';
@@ -93,11 +96,37 @@ const props = defineProps({
   hint: { type: String, default: '' },
   accept: { type: String, default: 'image/jpeg,image/png,image/webp,image/gif' },
   allowManualEdit: { type: Boolean, default: true },
+  /** Wide banners: warn when the chosen photo is narrower than this (px) or not landscape. */
+  minWidth: { type: Number, default: 0 },
 });
 
 const model = defineModel({ type: [String, Array], default: '' });
 
 const dialogOpen = ref(false);
+const naturalSize = ref(null);
+
+watch(
+  () => previewUrl.value,
+  () => {
+    naturalSize.value = null;
+  },
+);
+
+function onPreviewLoad(event) {
+  const img = event.target;
+  naturalSize.value = { url: img.currentSrc || img.src, w: img.naturalWidth, h: img.naturalHeight };
+}
+
+/** Full-width banners stretch small or upright photos, which then look zoomed in and blurry. */
+const sizeWarning = computed(() => {
+  const size = naturalSize.value;
+  if (!props.minWidth || props.multiple || !size || !previewUrl.value) return '';
+  const tooSmall = size.w < props.minWidth;
+  const upright = size.h >= size.w;
+  if (!tooSmall && !upright) return '';
+  const shape = upright ? 'an upright (portrait or square) photo' : 'a small photo';
+  return `This is ${shape}, ${size.w} × ${size.h} px. This spot fills the full screen width, so it will look zoomed in and blurry. Use a landscape photo at least ${props.minWidth} px wide.`;
+});
 const library = ref([]);
 const libraryLoading = ref(false);
 const uploading = ref(false);
@@ -224,6 +253,9 @@ async function onFilesChosen(event) {
 .media-picker-input {
   flex: 1;
   min-width: 0;
+}
+.media-size-warning {
+  margin-top: 0.5rem;
 }
 .media-preview-wrap {
   margin-top: 0.75rem;

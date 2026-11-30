@@ -1,5 +1,5 @@
 /** Experiences page editor. Paths match src/content/experiencesDefaults.js. */
-import { image, lines, LINK_HINT, list, long, text } from './fields.js';
+import { LINK_HINT, banner, image, lines, list, long, text } from './fields.js';
 
 export default [
   {
@@ -9,7 +9,7 @@ export default [
       text('head.titleLine1', 'Title line 1'),
       text('head.titleLine2', 'Title line 2 (lighter)'),
       long('head.text', 'Intro'),
-      image('head.image', 'Header photo'),
+      banner('head.image', 'Header photo'),
     ],
   },
   {

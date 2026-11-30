@@ -1,5 +1,5 @@
 /** Shared editor layout for the Kilimanjaro and Zanzibar pages (src/content/thematicDefaults.js). */
-import { image, LINK_HINT, list, long, text } from './fields.js';
+import { LINK_HINT, banner, image, list, long, text } from './fields.js';
 
 export function thematicTabs({ relatedHint }) {
   return [
@@ -10,7 +10,7 @@ export function thematicTabs({ relatedHint }) {
         text('titleLine1', 'Title line 1'),
         text('titleLine2', 'Title line 2'),
         long('text', 'Intro'),
-        image('photo', 'Photo'),
+        banner('photo', 'Photo'),
         text('photoAlt', 'Photo description'),
       ],
     },
