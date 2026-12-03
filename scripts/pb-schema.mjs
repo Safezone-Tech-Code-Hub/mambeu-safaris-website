@@ -3,15 +3,24 @@
 const staffRule = '@request.auth.id != ""';
 const publicPublished = 'status = "published"';
 
+/** Team management (dashboard → Team): only admins create, edit or remove staff accounts. */
+const staffAdmin = '@request.auth.collectionName = "staff" && @request.auth.role = "admin"';
+export const staffTeamRules = {
+  createRule: staffAdmin,
+  // Anyone may edit their own name or password, but not their own role or verified flag.
+  updateRule: `${staffAdmin} || (id = @request.auth.id && @request.body.role:isset = false && @request.body.verified:isset = false)`,
+  deleteRule: `${staffAdmin} && id != @request.auth.id`,
+  // Lets admins set another member's email and password without knowing the old password.
+  manageRule: staffAdmin,
+};
+
 export const collectionDefs = [
   {
     name: 'staff',
     type: 'auth',
     listRule: staffRule,
     viewRule: staffRule,
-    createRule: null,
-    updateRule: 'id = @request.auth.id || @request.auth.role = "admin"',
-    deleteRule: '@request.auth.role = "admin"',
+    ...staffTeamRules,
     fields: [
       { name: 'name', type: 'text' },
       { name: 'role', type: 'select', maxSelect: 1, values: ['admin', 'staff'] },

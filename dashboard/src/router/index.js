@@ -39,6 +39,7 @@ const routes = [
       { path: 'leads', name: 'leads', component: () => import('@/views/leads/EnquiriesListView.vue') },
       { path: 'leads/:id', name: 'lead-detail', component: () => import('@/views/leads/EnquiryDetailView.vue') },
       { path: 'settings', name: 'settings', component: () => import('@/views/SettingsView.vue') },
+      { path: 'team', name: 'team', component: () => import('@/views/TeamView.vue'), meta: { adminOnly: true } },
     ],
   },
 ];
@@ -58,6 +59,7 @@ router.beforeEach(async (to) => {
     await auth.refresh();
   }
   if (!auth.isLoggedIn) return { name: 'login', query: { redirect: to.fullPath } };
+  if (to.meta.adminOnly && !auth.isAdmin) return { name: 'overview' };
   return true;
 });
 

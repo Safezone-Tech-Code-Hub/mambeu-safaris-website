@@ -78,6 +78,16 @@
           <i class="pi pi-inbox"></i>
           Leads
         </button>
+        <button
+          v-if="auth.isAdmin"
+          type="button"
+          class="sidebar-link"
+          :class="{ 'sidebar-link-active': isRoute('team') }"
+          @click="go('team')"
+        >
+          <i class="pi pi-users"></i>
+          Team
+        </button>
         <button type="button" class="sidebar-link" :class="{ 'sidebar-link-active': isRoute('settings') }" @click="go('settings')">
           <i class="pi pi-cog"></i>
           Settings
@@ -193,7 +203,8 @@ const routeTitles = {
   faq: { title: 'FAQ items', sub: 'Questions and answers for the travel guide.' },
   media: { title: 'Media library', sub: 'Uploads used across pages and journeys.' },
   leads: { title: 'Leads', sub: 'Safari planning enquiries from the public site.' },
-  settings: { title: 'Settings', sub: 'Dashboard preferences and publish notes.' },
+  settings: { title: 'Settings', sub: 'Your account, dashboard details and publish notes.' },
+  team: { title: 'Team', sub: 'Who can sign in to manage the website and enquiries.' },
   'tour-edit': { title: 'Edit safari tour', sub: 'Journey content and pricing.' },
   'place-edit': { title: 'Edit place', sub: 'Place card copy and imagery.' },
   'lead-detail': { title: 'Enquiry detail', sub: 'Guest request and internal notes.' },
@@ -229,7 +240,7 @@ const roleLabel = computed(() => {
   const u = auth.user;
   if (!u) return 'Staff';
   if (u.role === 'admin') return 'Administrator';
-  return 'Editor';
+  return 'Staff';
 });
 
 const userInitials = computed(() => {
